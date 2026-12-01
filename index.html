@@ -137,6 +137,7 @@ kbd {
       <h2>ACTIVE TASK</h2>
       <p id="task">#001 – PC REPAIR</p>
       <p id="progress">Menj a szerelőasztalhoz!</p>
+      <p id="credits">0 CREDITS</p>
     </div>
 
     <div class="task">
@@ -175,6 +176,7 @@ const player = {
 const keys = {};
 
 let taskStep = 0;
+  let credits = 0;
 let message = "Üdv a műhelyben! Mozogj a WASD gombokkal.";
 
 const bench = {
@@ -228,10 +230,11 @@ function interact() {
   } else if (taskStep === 1) {
     message = "REPAIR: Sikeresen kicserélted a tápegységet!";
     taskStep = 2;
-  } else if (taskStep === 2) {
-    message = "TEST: A számítógép sikeresen elindult!";
-    taskStep = 3;
-  } else {
+ } else if (taskStep === 2) {
+  message = "TEST: A számítógép sikeresen elindult! +250 CREDITS";
+  taskStep = 3;
+  credits += 250;
+} else {
     message = "TASK COMPLETED! Szép munka, technikus!";
   }
 
@@ -252,6 +255,7 @@ function updateUI() {
   }
 
   document.getElementById("message").textContent = message;
+  document.getElementById("credits").textContent = credits + " CREDITS";
 }
 
 function drawRoom() {
