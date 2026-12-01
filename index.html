@@ -1,15 +1,14 @@
 
+
 <!DOCTYPE html>
 <html lang="hu">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXORA TITAN | PC Building Simulator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXORA TITAN - PC Repair Simulator</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -19,9 +18,9 @@ body {
 }
 
 header {
-  padding: 22px;
-  border-bottom: 1px solid #c9a34a55;
+  padding: 18px;
   text-align: center;
+  border-bottom: 1px solid #c9a34a;
 }
 
 header h1 {
@@ -32,149 +31,78 @@ header h1 {
 
 header p {
   color: #888;
-  font-size: 12px;
+  font-size: 11px;
   letter-spacing: 3px;
 }
 
-.screen {
-  max-width: 950px;
-  margin: 35px auto;
-  padding: 20px;
+main {
+  max-width: 1050px;
+  margin: 25px auto;
+  padding: 12px;
+}
+
+.game-layout {
+  display: grid;
+  grid-template-columns: 1fr 240px;
+  gap: 15px;
+}
+
+canvas {
+  width: 100%;
+  background: #202020;
+  border: 2px solid #c9a34a;
+  image-rendering: pixelated;
 }
 
 .panel {
-  background: #111;
-  border: 1px solid #c9a34a55;
-  border-radius: 12px;
-  padding: 25px;
-  margin-bottom: 20px;
-}
-
-h2 {
-  color: #c9a34a;
-}
-
-button {
-  background: #c9a34a;
-  color: #080808;
-  border: 0;
-  padding: 13px 20px;
-  font-weight: bold;
-  cursor: pointer;
-  border-radius: 5px;
-  margin: 5px;
-}
-
-button:hover {
-  background: #f0cd76;
-}
-
-button:disabled {
-  background: #555;
-  color: #aaa;
-  cursor: default;
-}
-
-#game {
-  display: none;
-}
-
-.build-area {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-}
-
-.pc-case {
-  min-height: 330px;
-  background: #151515;
-  border: 2px solid #c9a34a;
-  border-radius: 10px;
-  padding: 18px;
-}
-
-.pc-case h3 {
-  color: #c9a34a;
-  text-align: center;
-}
-
-.slot {
-  background: #080808;
-  border: 1px dashed #555;
-  padding: 12px;
-  margin: 10px 0;
-  color: #888;
-  border-radius: 5px;
-}
-
-.slot.installed {
-  border: 1px solid #c9a34a;
-  color: #f0cd76;
-}
-
-.parts button {
-  display: block;
-  width: 100%;
-  margin: 9px 0;
-  text-align: left;
-}
-
-#status {
-  color: #c9a34a;
-  min-height: 25px;
-}
-
-@media (max-width: 650px) {
-  .build-area {
-    grid-template-columns: 1fr;
-  }
-}
-  
-/* VISUAL PC BUILDING */
-
-.pc-case {
-  position: relative;
-  background: linear-gradient(145deg, #191919, #080808);
-  border: 2px solid #c9a34a;
-  box-shadow: 0 0 20px #c9a34a22;
-}
-
-.motherboard {
-  background: #18251d;
-  border: 2px solid #63866b;
+  background: #121212;
+  border: 1px solid #c9a34a66;
   border-radius: 8px;
-  padding: 14px;
+  padding: 15px;
+}
+
+.panel h2 {
+  color: #c9a34a;
+  font-size: 15px;
+}
+
+.panel p {
+  color: #bbb;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+#message {
+  color: #e6c46c;
+  min-height: 65px;
+}
+
+.task {
+  border-left: 3px solid #c9a34a;
+  padding-left: 10px;
   margin-top: 15px;
 }
 
-.motherboard-title {
-  color: #c9a34a;
+.controls {
+  margin-top: 12px;
   text-align: center;
-  font-size: 13px;
-  letter-spacing: 2px;
-}
-
-.component-slot {
-  background: #101010;
-  border: 1px dashed #c9a34a;
-  border-radius: 5px;
-  padding: 12px;
-  margin: 9px 0;
   color: #aaa;
-  text-align: center;
-  transition: 0.2s;
+  font-size: 12px;
 }
 
-.component-slot.installed {
-  background: #263c2d;
-  border: 1px solid #8bc69a;
-  color: #b7efc3;
+kbd {
+  background: #292929;
+  border: 1px solid #c9a34a;
+  padding: 3px 7px;
+  color: #e8c66c;
+  border-radius: 3px;
 }
 
-.component-slot:hover {
-  border-color: #fff0a8;
+@media(max-width:700px) {
+  .game-layout {
+    grid-template-columns: 1fr;
+  }
 }
-
 </style>
 </head>
 
@@ -182,148 +110,276 @@ button:disabled {
 
 <header>
   <h1>NEXORA TITAN</h1>
-  <p>PC BUILDING SIMULATOR</p>
+  <p>PC REPAIR & BUILDING SIMULATOR</p>
 </header>
 
-<main class="screen">
+<main>
 
-  <section id="welcome" class="panel">
-    <h2>BUILD YOUR OWN PC.</h2>
-    <p>Üdvözöl a NEXORA TITAN virtuális PC-építő műhelye!</p>
-    <p>Válaszd ki az alkatrészeket, építsd meg a gépedet, majd indítsd el!</p>
-    <button onclick="startGame()">START BUILDING</button>
-  </section>
+<div class="game-layout">
 
-  <section id="game">
-    <div class="build-area">
+  <div>
+    <canvas id="game" width="800" height="520"></canvas>
 
-      <div class="panel pc-case">
-        <h3>YOUR PC BUILD</h3>
-
-       
-<div class="motherboard">
-
-  <div class="motherboard-title">
-    NEXORA TITAN MOTHERBOARD
-  </div>
-
- 
-<div class="component-slot" id="cpu">
-  <div style="font-size:30px;">▦</div>
-  <strong>CPU SOCKET</strong>
-  <div>CPU – Not installed</div>
-</div>
-
-<div class="component-slot" id="gpu">
-  <div style="font-size:30px;">▰</div>
-  <strong>GRAPHICS CARD SLOT</strong>
-  <div>GPU – Not installed</div>
-</div>
-
-
- 
-<div class="component-slot" id="ram">
-  <div style="display:flex; justify-content:center; gap:12px; margin-bottom:10px;">
-    <div style="width:35px; height:65px; background:#c9a34a; border:3px solid #806323; border-radius:4px;"></div>
-    <div style="width:35px; height:65px; background:#c9a34a; border:3px solid #806323; border-radius:4px;"></div>
-  </div>
-  <strong>DUAL RAM SLOTS</strong>
-  <div>RAM – Not installed</div>
-</div>
-
-
- 
-<div class="component-slot" id="ssd">
-  <div style="font-size:30px;">▰</div>
-  <strong>SSD STORAGE</strong>
-  <div class="part-name">SSD – Not installed</div>
-</div>
-
-
-  
-<div class="component-slot" id="psu">
-  <div style="font-size:30px;">▣</div>
-  <strong>POWER SUPPLY</strong>
-  <div class="part-name">PSU – Not installed</div>
-</div>
-
-
-</div>
-
-
-        <button onclick="bootPC()">POWER ON</button>
-        <p id="status">Waiting for components...</p>
-      </div>
-
-      <div class="panel parts">
-        <h2>COMPONENT STORE</h2>
-        <p>Válaszd ki az alkatrészeket!</p>
-
-        <button onclick="install('cpu','AMD Ryzen 5')">CPU – AMD Ryzen 5</button>
-        <button onclick="install('gpu','NVIDIA RTX 3060')">GPU – NVIDIA RTX 3060</button>
-        <button onclick="install('ram','16 GB DDR4 RAM')">RAM – 16 GB DDR4</button>
-        <button onclick="install('ssd','1 TB SSD')">SSD – 1 TB SSD</button>
-        <button onclick="install('psu','650W Power Supply')">PSU – 650W</button>
-
-        <button onclick="resetBuild()">RESET BUILD</button>
-      </div>
-
+    <div class="controls">
+      MOZGÁS:
+      <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>
+      &nbsp; INTERAKCIÓ: <kbd>E</kbd>
     </div>
-  </section>
+  </div>
+
+  <aside class="panel">
+
+    <h2>PLAYER STATUS</h2>
+    <p>Munka: PC Technician</p>
+    <p>Helyszín: TITAN Workshop</p>
+
+    <div class="task">
+      <h2>ACTIVE TASK</h2>
+      <p id="task">#001 – PC REPAIR</p>
+      <p id="progress">Menj a szerelőasztalhoz!</p>
+    </div>
+
+    <div class="task">
+      <h2>INTERACTION</h2>
+      <p id="message">
+        Üdv a műhelyben! Mozogj a WASD gombokkal.
+      </p>
+    </div>
+
+    <div class="task">
+      <h2>CONTROLS</h2>
+      <p>W – Előre</p>
+      <p>A – Balra</p>
+      <p>S – Hátra</p>
+      <p>D – Jobbra</p>
+      <p>E – Használat</p>
+    </div>
+
+  </aside>
+
+</div>
 
 </main>
 
 <script>
-const installed = {
-  cpu: false,
-  gpu: false,
-  ram: false,
-  ssd: false,
-  psu: false
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+const player = {
+  x: 120,
+  y: 390,
+  speed: 3,
+  size: 20
 };
 
-function startGame() {
-  document.getElementById("welcome").style.display = "none";
-  document.getElementById("game").style.display = "block";
+const keys = {};
+
+let taskStep = 0;
+let message = "Üdv a műhelyben! Mozogj a WASD gombokkal.";
+
+const bench = {
+  x: 400,
+  y: 235,
+  w: 180,
+  h: 90
+};
+
+const obstacles = [
+  {x: 40, y: 40, w: 145, h: 65},
+  {x: 610, y: 45, w: 145, h: 75},
+  {x: 610, y: 340, w: 140, h: 90}
+];
+
+window.addEventListener("keydown", e => {
+  const key = e.key.toLowerCase();
+
+  if (["w","a","s","d","arrowup","arrowdown",
+       "arrowleft","arrowright"," "].includes(key)) {
+    e.preventDefault();
+  }
+
+  keys[key] = true;
+
+  if (key === "e" && !e.repeat) {
+    interact();
+  }
+});
+
+window.addEventListener("keyup", e => {
+  keys[e.key.toLowerCase()] = false;
+});
+
+function nearBench() {
+  const dx = player.x - (bench.x + bench.w / 2);
+  const dy = player.y - (bench.y + bench.h / 2);
+
+  return Math.sqrt(dx * dx + dy * dy) < 115;
 }
 
-function install(part, name) {
-  installed[part] = true;
+function interact() {
+  if (!nearBench()) {
+    message = "Menj közelebb a szerelőasztalhoz!";
+    return;
+  }
 
-  const slot = document.getElementById(part);
-  slot.textContent = part.toUpperCase() + " – " + name;
-  slot.classList.add("installed");
-
-  document.getElementById("status").textContent =
-    name + " successfully installed!";
-}
-
-function bootPC() {
-  const ready = Object.values(installed).every(Boolean);
-
-  if (ready) {
-    document.getElementById("status").textContent =
-      "SYSTEM ONLINE – YOUR PC IS WORKING!";
+  if (taskStep === 0) {
+    message = "DIAGNOSIS: A számítógép tápegysége hibás!";
+    taskStep = 1;
+  } else if (taskStep === 1) {
+    message = "REPAIR: Sikeresen kicserélted a tápegységet!";
+    taskStep = 2;
+  } else if (taskStep === 2) {
+    message = "TEST: A számítógép sikeresen elindult!";
+    taskStep = 3;
   } else {
-    document.getElementById("status").textContent =
-      "ERROR – Install all components first!";
+    message = "TASK COMPLETED! Szép munka, technikus!";
+  }
+
+  updateUI();
+}
+
+function updateUI() {
+  const progress = document.getElementById("progress");
+
+  if (taskStep === 0) {
+    progress.textContent = "1. Vizsgáld meg az ügyfél PC-jét.";
+  } else if (taskStep === 1) {
+    progress.textContent = "2. Cseréld ki a hibás tápegységet.";
+  } else if (taskStep === 2) {
+    progress.textContent = "3. Teszteld a számítógépet.";
+  } else {
+    progress.textContent = "COMPLETED – PC REPAIRED!";
+  }
+
+  document.getElementById("message").textContent = message;
+}
+
+function drawRoom() {
+  ctx.fillStyle = "#252525";
+  ctx.fillRect(0, 0, 800, 520);
+
+  // Padló
+  ctx.strokeStyle = "#343434";
+  ctx.lineWidth = 1;
+
+  for (let x = 0; x < 800; x += 40) {
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, 520);
+    ctx.stroke();
+  }
+
+  for (let y = 0; y < 520; y += 40) {
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(800, y);
+    ctx.stroke();
+  }
+
+  // Falak
+  ctx.fillStyle = "#111";
+  ctx.fillRect(0, 0, 800, 18);
+  ctx.fillRect(0, 502, 800, 18);
+  ctx.fillRect(0, 0, 18, 520);
+  ctx.fillRect(782, 0, 18, 520);
+
+  // Szerelőasztal
+  ctx.fillStyle = "#59452b";
+  ctx.fillRect(bench.x, bench.y, bench.w, bench.h);
+
+  ctx.strokeStyle = "#c9a34a";
+  ctx.lineWidth = 3;
+  ctx.strokeRect(bench.x, bench.y, bench.w, bench.h);
+
+  ctx.fillStyle = "#080808";
+  ctx.fillRect(bench.x + 55, bench.y + 12, 70, 50);
+
+  ctx.fillStyle = "#c9a34a";
+  ctx.font = "12px Arial";
+  ctx.fillText("PC REPAIR", bench.x + 58, bench.y + 80);
+
+  // Alkatrészpolcok
+  obstacles.forEach((o, i) => {
+    ctx.fillStyle = "#493821";
+    ctx.fillRect(o.x, o.y, o.w, o.h);
+
+    ctx.strokeStyle = "#c9a34a";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(o.x, o.y, o.w, o.h);
+
+    ctx.fillStyle = "#e0bd67";
+    ctx.font = "12px Arial";
+    ctx.fillText(
+      i === 0 ? "PARTS" : i === 1 ? "STORAGE" : "PC CASES",
+      o.x + 15,
+      o.y + 38
+    );
+  });
+
+  // Bejárat
+  ctx.fillStyle = "#c9a34a";
+  ctx.fillRect(360, 500, 80, 5);
+  ctx.fillText("EXIT", 385, 490);
+
+  // Interakciós jelzés
+  if (nearBench()) {
+    ctx.fillStyle = "#f4d47b";
+    ctx.font = "bold 15px Arial";
+    ctx.fillText("PRESS E", bench.x + 60, bench.y - 15);
   }
 }
 
-function resetBuild() {
-  for (const part in installed) {
-    installed[part] = false;
+function drawPlayer() {
+  // Árnyék
+  ctx.fillStyle = "#111";
+  ctx.fillRect(player.x - 9, player.y + 8, 20, 7);
 
-    const slot = document.getElementById(part);
-    slot.textContent = part.toUpperCase() + " – Not installed";
-    slot.classList.remove("installed");
+  // Test
+  ctx.fillStyle = "#c9a34a";
+  ctx.fillRect(player.x - 10, player.y - 10, 20, 22);
+
+  // Fej
+  ctx.fillStyle = "#e8c39b";
+  ctx.fillRect(player.x - 7, player.y - 20, 14, 12);
+
+  // Haj
+  ctx.fillStyle = "#17120c";
+  ctx.fillRect(player.x - 8, player.y - 21, 16, 5;
+}
+
+function update() {
+  let dx = 0;
+  let dy = 0;
+
+  if (keys["w"] || keys["arrowup"]) dy--;
+  if (keys["s"] || keys["arrowdown"]) dy++;
+  if (keys["a"] || keys["arrowleft"]) dx--;
+  if (keys["d"] || keys["arrowright"]) dx++;
+
+  if (dx !== 0 && dy !== 0) {
+    dx *= 0.707;
+    dy *= 0.707;
   }
 
-  document.getElementById("status").textContent =
-    "Build reset. Choose your components!";
+  player.x += dx * player.speed;
+  player.y += dy * player.speed;
+
+  player.x = Math.max(35, Math.min(765, player.x));
+  player.y = Math.max(35, Math.min(485, player.y));
 }
+
+function gameLoop() {
+  update();
+  drawRoom();
+  drawPlayer();
+  requestAnimationFrame(gameLoop);
+}
+
+updateUI();
+gameLoop();
 </script>
 
 </body>
 </html>
+
 
