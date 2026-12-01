@@ -129,6 +129,52 @@ button:disabled {
     grid-template-columns: 1fr;
   }
 }
+  
+/* VISUAL PC BUILDING */
+
+.pc-case {
+  position: relative;
+  background: linear-gradient(145deg, #191919, #080808);
+  border: 2px solid #c9a34a;
+  box-shadow: 0 0 20px #c9a34a22;
+}
+
+.motherboard {
+  background: #18251d;
+  border: 2px solid #63866b;
+  border-radius: 8px;
+  padding: 14px;
+  margin-top: 15px;
+}
+
+.motherboard-title {
+  color: #c9a34a;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.component-slot {
+  background: #101010;
+  border: 1px dashed #c9a34a;
+  border-radius: 5px;
+  padding: 12px;
+  margin: 9px 0;
+  color: #aaa;
+  text-align: center;
+  transition: 0.2s;
+}
+
+.component-slot.installed {
+  background: #263c2d;
+  border: 1px solid #8bc69a;
+  color: #b7efc3;
+}
+
+.component-slot:hover {
+  border-color: #fff0a8;
+}
+
 </style>
 </head>
 
