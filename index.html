@@ -1,1 +1,238 @@
 
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA TITAN | PC Building Simulator</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #080808;
+  color: #eee;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 22px;
+  border-bottom: 1px solid #c9a34a55;
+  text-align: center;
+}
+
+header h1 {
+  color: #c9a34a;
+  letter-spacing: 4px;
+  margin: 0;
+}
+
+header p {
+  color: #888;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.screen {
+  max-width: 950px;
+  margin: 35px auto;
+  padding: 20px;
+}
+
+.panel {
+  background: #111;
+  border: 1px solid #c9a34a55;
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 20px;
+}
+
+h2 {
+  color: #c9a34a;
+}
+
+button {
+  background: #c9a34a;
+  color: #080808;
+  border: 0;
+  padding: 13px 20px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 5px;
+  margin: 5px;
+}
+
+button:hover {
+  background: #f0cd76;
+}
+
+button:disabled {
+  background: #555;
+  color: #aaa;
+  cursor: default;
+}
+
+#game {
+  display: none;
+}
+
+.build-area {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.pc-case {
+  min-height: 330px;
+  background: #151515;
+  border: 2px solid #c9a34a;
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.pc-case h3 {
+  color: #c9a34a;
+  text-align: center;
+}
+
+.slot {
+  background: #080808;
+  border: 1px dashed #555;
+  padding: 12px;
+  margin: 10px 0;
+  color: #888;
+  border-radius: 5px;
+}
+
+.slot.installed {
+  border: 1px solid #c9a34a;
+  color: #f0cd76;
+}
+
+.parts button {
+  display: block;
+  width: 100%;
+  margin: 9px 0;
+  text-align: left;
+}
+
+#status {
+  color: #c9a34a;
+  min-height: 25px;
+}
+
+@media (max-width: 650px) {
+  .build-area {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>NEXORA TITAN</h1>
+  <p>PC BUILDING SIMULATOR</p>
+</header>
+
+<main class="screen">
+
+  <section id="welcome" class="panel">
+    <h2>BUILD YOUR OWN PC.</h2>
+    <p>Üdvözöl a NEXORA TITAN virtuális PC-építő műhelye!</p>
+    <p>Válaszd ki az alkatrészeket, építsd meg a gépedet, majd indítsd el!</p>
+    <button onclick="startGame()">START BUILDING</button>
+  </section>
+
+  <section id="game">
+    <div class="build-area">
+
+      <div class="panel pc-case">
+        <h3>YOUR PC BUILD</h3>
+
+        <div class="slot" id="cpu">CPU – Not installed</div>
+        <div class="slot" id="gpu">GPU – Not installed</div>
+        <div class="slot" id="ram">RAM – Not installed</div>
+        <div class="slot" id="ssd">SSD – Not installed</div>
+        <div class="slot" id="psu">PSU – Not installed</div>
+
+        <button onclick="bootPC()">POWER ON</button>
+        <p id="status">Waiting for components...</p>
+      </div>
+
+      <div class="panel parts">
+        <h2>COMPONENT STORE</h2>
+        <p>Válaszd ki az alkatrészeket!</p>
+
+        <button onclick="install('cpu','AMD Ryzen 5')">CPU – AMD Ryzen 5</button>
+        <button onclick="install('gpu','NVIDIA RTX 3060')">GPU – NVIDIA RTX 3060</button>
+        <button onclick="install('ram','16 GB DDR4 RAM')">RAM – 16 GB DDR4</button>
+        <button onclick="install('ssd','1 TB SSD')">SSD – 1 TB SSD</button>
+        <button onclick="install('psu','650W Power Supply')">PSU – 650W</button>
+
+        <button onclick="resetBuild()">RESET BUILD</button>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<script>
+const installed = {
+  cpu: false,
+  gpu: false,
+  ram: false,
+  ssd: false,
+  psu: false
+};
+
+function startGame() {
+  document.getElementById("welcome").style.display = "none";
+  document.getElementById("game").style.display = "block";
+}
+
+function install(part, name) {
+  installed[part] = true;
+
+  const slot = document.getElementById(part);
+  slot.textContent = part.toUpperCase() + " – " + name;
+  slot.classList.add("installed");
+
+  document.getElementById("status").textContent =
+    name + " successfully installed!";
+}
+
+function bootPC() {
+  const ready = Object.values(installed).every(Boolean);
+
+  if (ready) {
+    document.getElementById("status").textContent =
+      "SYSTEM ONLINE – YOUR PC IS WORKING!";
+  } else {
+    document.getElementById("status").textContent =
+      "ERROR – Install all components first!";
+  }
+}
+
+function resetBuild() {
+  for (const part in installed) {
+    installed[part] = false;
+
+    const slot = document.getElementById(part);
+    slot.textContent = part.toUpperCase() + " – Not installed";
+    slot.classList.remove("installed");
+  }
+
+  document.getElementById("status").textContent =
+    "Build reset. Choose your components!";
+}
+</script>
+
+</body>
+</html>
+
