@@ -347,6 +347,24 @@ function drawPlayer() {
   ctx.fillRect(player.x - 8, player.y - 21, 16, 5);
 }
 
+function isBlocked(x, y) {
+  const playerLeft = x - 10;
+  const playerRight = x + 10;
+  const playerTop = y - 21;
+  const playerBottom = y + 15;
+
+  const objects = [bench, ...obstacles];
+
+  return objects.some(o => {
+    return (
+      playerRight > o.x &&
+      playerLeft < o.x + o.w &&
+      playerBottom > o.y &&
+      playerTop < o.y + o.h
+    );
+  });
+}
+
 function update() {
   let dx = 0;
   let dy = 0;
@@ -361,13 +379,25 @@ function update() {
     dy *= 0.707;
   }
 
-  player.x += dx * player.speed;
-  player.y += dy * player.speed;
+  const nextX = player.x + dx * player.speed;
+  const nextY = player.y + dy * player.speed;
 
-  player.x = Math.max(35, Math.min(765, player.x));
-  player.y = Math.max(35, Math.min(485, player.y));
+  if (
+    nextX >= 35 &&
+    nextX <= 765 &&
+    !isBlocked(nextX, player.y)
+  ) {
+    player.x = nextX;
+  }
+
+  if (
+    nextY >= 35 &&
+    nextY <= 485 &&
+    !isBlocked(player.x, nextY)
+  ) {
+    player.y = nextY;
+  }
 }
-
 function gameLoop() {
   update();
   drawRoom();
